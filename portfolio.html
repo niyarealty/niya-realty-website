@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio — Niya Realty | Greater Chicago Area</title>
+  <meta name="description" content="Selected residential and commercial projects by Niya Realty in the Greater Chicago area — investments identified, improved, and managed for the long term.">
+  <link rel="canonical" href="https://www.niyarealty.com/portfolio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portfolio — Niya Realty">
+  <meta property="og:description" content="Selected residential and commercial work from across the Greater Chicago area.">
+  <meta property="og:url" content="https://www.niyarealty.com/portfolio.html">
+  <meta property="og:image" content="https://www.niyarealty.com/assets/img/project-1.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="container nav-inner">
+    <a class="wordmark" href="index.html">Niya Realty<span class="dot">.</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="portfolio.html" aria-current="page">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container page-head">
+    <p class="eyebrow">Portfolio</p>
+    <h1 class="display">Selected Work.</h1>
+    <p class="lede" style="margin-top: 1.5rem;">Selected residential and commercial work from across the Greater Chicago area &mdash; investments identified, improved, and managed for the long term.</p>
+  </div>
+
+  <div class="container">
+    <div class="work-grid">
+      <figure><img src="assets/img/project-1.jpg" alt="Red-brick multi-unit residential building" loading="eager" width="640" height="480"></figure>
+      <figure><img src="assets/img/project-2.jpg" alt="Red-brick multi-unit residential building in summer" loading="lazy" width="1600" height="2133"></figure>
+      <figure><img src="assets/img/project-3.jpg" alt="Red-brick multi-unit residential building, street view" loading="lazy" width="512" height="400"></figure>
+      <figure><img src="assets/img/project-4.jpg" alt="Renovated living room with hardwood floors and fireplace" loading="lazy" width="512" height="400"></figure>
+      <figure><img src="assets/img/project-5.jpg" alt="Renovated kitchen and living space with hardwood floors" loading="lazy" width="512" height="400"></figure>
+      <figure><img src="assets/img/project-6.jpg" alt="Renovated living room with fireplace and large windows" loading="lazy" width="640" height="480"></figure>
+      <figure><img src="assets/img/project-7.jpg" alt="Renovated kitchen with dark wood cabinets and mosaic backsplash" loading="lazy" width="652" height="523"></figure>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="container">
+      <h2 class="section-title">Start the Conversation.</h2>
+      <p class="lede">Tell us what you are looking for &mdash; residential or commercial, the general area, and when you need it &mdash; and we will reply with what we can share.</p>
+      <div class="btn-row">
+        <a class="btn btn-solid" href="contact.html">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span class="wordmark">Niya Realty<span class="dot">.</span></span>
+    <p>&copy; 2026 Niya Realty. Real-estate investment and property management in the Greater Chicago area.</p>
+    <p class="foot-nav">Residential &amp; Commercial &middot; Identify &amp; Invest &middot; Improve &amp; Build &middot; Manage &amp; Maintain</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.querySelector('.nav-toggle');
+    var links = document.getElementById('nav-links');
+    btn.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
+</body>
+</html>
