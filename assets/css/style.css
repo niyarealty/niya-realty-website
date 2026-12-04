@@ -273,6 +273,9 @@ p:last-child { margin-bottom: 0; }
 section { padding: var(--section) 0; }
 section + section { border-top: 1px solid var(--border-soft); }
 
+/* Anchor target for the About menu item — clear the sticky nav when scrolling to it. */
+#about { scroll-margin-top: 90px; }
+
 .section-head { max-width: 880px; margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem); }
 .section-head .lede { color: var(--muted); }
 
