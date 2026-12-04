@@ -117,7 +117,7 @@ h1, h2, h3 {
   line-height: 0.96;
 }
 
-/* Page headers (Portfolio / Contact) — same top rhythm as the home hero title. */
+/* Page headers (Portfolio / Contact) — compact top rhythm. */
 .page-head { padding: clamp(0.75rem, 2vw, 1.25rem) 0 clamp(0.75rem, 1.5vw, 1.25rem); }
 
 .eyebrow {
@@ -198,6 +198,7 @@ p:last-child { margin-bottom: 0; }
 }
 .nav-links a:hover { color: #fff; }
 .nav-links a.active { color: #fff; border-bottom-color: var(--accent); }
+
 /* Highlighted nav CTA (Tenant Portal) — solid emerald button in the top menu. */
 .nav-links a.nav-cta {
   background: var(--accent);
@@ -403,6 +404,7 @@ section + section { border-top: 1px solid var(--border-soft); }
 }
 .project-tile {
   display: block;
+  position: relative;
   aspect-ratio: 3 / 2;
   padding: 0;
   border: 1px solid var(--border);
@@ -421,6 +423,24 @@ section + section { border-top: 1px solid var(--border-soft); }
 }
 .project-tile:hover img,
 .project-tile:focus-visible img { transform: scale(1.03); }
+/* Always-visible cue that the tile opens its photo set. */
+.project-tile__cta {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 2;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.project-tile:hover .project-tile__cta,
+.project-tile:focus-visible .project-tile__cta { background: var(--accent); color: #000; }
 
 /* ---------- In-page photo sets ---------- */
 /* Clicking a tile opens its set here, in the page flow; the page scrolls to it. */
