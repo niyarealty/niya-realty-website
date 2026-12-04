@@ -38,7 +38,21 @@
     <p class="lede" style="margin-top: 1.5rem;">Selected residential and commercial work from across the Greater Chicago area &mdash; investments identified, improved, and managed for the long term.</p>
   </div>
 
-  <div class="container carousels">
+  <div class="container project-grid">
+    <button class="project-tile" type="button" data-set="0" aria-label="View photos, set 1 of 8"><img src="assets/img/c1-01.jpg" alt="Red-brick multi-unit building, exterior" width="900" height="600" loading="eager"></button>
+    <button class="project-tile" type="button" data-set="1" aria-label="View photos, set 2 of 8"><img src="assets/img/c2-01.jpg" alt="Tall red-brick multi-unit building, exterior" width="685" height="913" loading="lazy"></button>
+    <button class="project-tile" type="button" data-set="2" aria-label="View photos, set 3 of 8"><img src="assets/img/c3-01.jpg" alt="Modern grey-brick multi-unit building, exterior" width="720" height="1080" loading="lazy"></button>
+    <button class="project-tile" type="button" data-set="3" aria-label="View photos, set 4 of 8"><img src="assets/img/c4-01.jpg" alt="Dark-brick multi-unit building in winter, exterior" width="512" height="384" loading="lazy"></button>
+    <button class="project-tile" type="button" data-set="4" aria-label="View photos, set 5 of 8"><img src="assets/img/c5-01.jpg" alt="Red-brick multi-unit building with red door, exterior" width="685" height="913" loading="lazy"></button>
+    <button class="project-tile" type="button" data-set="5" aria-label="View photos, set 6 of 8"><img src="assets/img/c6-01.jpg" alt="Red-brick building with ground-floor storefront, exterior" width="550" height="818" loading="lazy"></button>
+    <button class="project-tile" type="button" data-set="6" aria-label="View photos, set 7 of 8"><img src="assets/img/c7-01.jpg" alt="White two-storey house with front porch, exterior" width="1280" height="720" loading="lazy"></button>
+    <button class="project-tile" type="button" data-set="7" aria-label="View photos, set 8 of 8"><img src="assets/img/c8-01.jpg" alt="White three-storey multi-unit building, exterior" width="1280" height="960" loading="lazy"></button>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox-panel" role="dialog" aria-modal="true" aria-label="Property photos">
+    <button class="lightbox-close" type="button" aria-label="Close photos">&times;</button>
+    <div class="container carousels">
     <section class="carousel" aria-roledescription="carousel" aria-label="Photo set 1 of 8">
       <div class="carousel__viewport">
       <figure class="carousel__slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 7">
@@ -379,7 +393,9 @@
       <button type="button" class="carousel__dot" aria-label="Go to photo 20"></button>
       </div>
     </section>
+    </div>
   </div>
+</div>
 
   <div class="cta-band">
     <div class="container">
@@ -451,6 +467,46 @@
         if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(current - 1); }
         if (event.key === 'ArrowRight') { event.preventDefault(); goTo(current + 1); }
       });
+    });
+  })();
+</script>
+
+<script>
+  // Project grid lightbox: open a photo set, close on button, backdrop, or Escape.
+  (function () {
+    var lightbox = document.getElementById('lightbox');
+    var panel = lightbox.querySelector('.lightbox-panel');
+    var sets = lightbox.querySelectorAll('.carousel');
+    var closeBtn = lightbox.querySelector('.lightbox-close');
+    var lastFocus = null;
+
+    function openSet(index) {
+      lastFocus = document.activeElement;
+      Array.prototype.forEach.call(sets, function (set, i) {
+        set.classList.toggle('is-open', i === index);
+      });
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function closeSet() {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.project-tile'), function (tile) {
+      tile.addEventListener('click', function () {
+        openSet(parseInt(tile.getAttribute('data-set'), 10));
+      });
+    });
+    closeBtn.addEventListener('click', closeSet);
+    lightbox.addEventListener('click', function (event) {
+      if (event.target === lightbox || event.target === panel) closeSet();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !lightbox.hidden) closeSet();
     });
   })();
 </script>
