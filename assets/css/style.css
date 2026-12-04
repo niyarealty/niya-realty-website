@@ -63,7 +63,7 @@
   --border-soft: rgba(255, 255, 255, 0.09);
   --maxw: 1240px;
   --pad: clamp(1.25rem, 4vw, 3rem);
-  --section: clamp(4rem, 9vw, 7.5rem);
+  --section: clamp(2rem, 4.5vw, 3.25rem);
   --radius: 4px;
 }
 
@@ -222,7 +222,7 @@ p:last-child { margin-bottom: 0; }
 .hero {
   width: 100%;
   aspect-ratio: 21 / 9;
-  max-height: 78vh;
+  max-height: 56vh;
   overflow: hidden;
   background: var(--bg-soft);
 }
@@ -233,7 +233,7 @@ p:last-child { margin-bottom: 0; }
   object-position: center;
 }
 
-.hero-title { padding: clamp(2.75rem, 7vw, 5.5rem) 0 clamp(1.5rem, 3vw, 2.5rem); }
+.hero-title { padding: clamp(1.75rem, 4vw, 2.75rem) 0 clamp(1.25rem, 2.5vw, 2rem); }
 .hero-title .lede { margin-top: clamp(1.5rem, 3.5vw, 2.5rem); }
 
 /* ---------- Credibility strip ---------- */
@@ -242,7 +242,7 @@ p:last-child { margin-bottom: 0; }
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   padding: 1.4rem 0;
-  margin-top: clamp(2.5rem, 6vw, 4rem);
+  margin-top: clamp(1.5rem, 3vw, 2rem);
 }
 .strip-list {
   display: flex;
@@ -273,7 +273,7 @@ p:last-child { margin-bottom: 0; }
 section { padding: var(--section) 0; }
 section + section { border-top: 1px solid var(--border-soft); }
 
-.section-head { max-width: 880px; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.section-head { max-width: 880px; margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem); }
 .section-head .lede { color: var(--muted); }
 
 .about-text {
