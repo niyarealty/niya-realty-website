@@ -398,11 +398,12 @@ section + section { border-top: 1px solid var(--border-soft); }
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1rem, 2vw, 1.5rem);
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
   padding-bottom: var(--section);
 }
 .project-tile {
   display: block;
+  aspect-ratio: 3 / 2;
   padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -411,9 +412,10 @@ section + section { border-top: 1px solid var(--border-soft); }
   cursor: pointer;
 }
 .project-tile img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: 100%;
+  object-fit: contain;
   object-position: center;
   transition: transform 0.3s ease;
 }
@@ -451,6 +453,7 @@ section + section { border-top: 1px solid var(--border-soft); }
 .lightbox .carousels { padding-bottom: 0; }
 .lightbox .carousel { display: none; margin-bottom: 0; }
 .lightbox .carousel.is-open { display: block; }
+.lightbox .carousel__viewport { aspect-ratio: 16 / 10; max-height: calc(100vh - 220px); }
 
 .carousel { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .carousel:last-child { margin-bottom: 0; }
@@ -491,8 +494,8 @@ section + section { border-top: 1px solid var(--border-soft); }
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(0, 0, 0, 0.72);
   color: #fff;
   font-size: 1.5rem;
   line-height: 1;
