@@ -422,23 +422,17 @@ section + section { border-top: 1px solid var(--border-soft); }
 .project-tile:hover img,
 .project-tile:focus-visible img { transform: scale(1.03); }
 
-/* ---------- Lightbox (photo viewer) ---------- */
+/* ---------- In-page photo sets ---------- */
+/* Clicking a tile opens its set here, in the page flow; the page scrolls to it. */
 
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(0, 0, 0, 0.92);
-  overflow-y: auto;
-  padding: clamp(1rem, 4vw, 3rem) 0;
-}
-.lightbox[hidden] { display: none; }
-.lightbox-panel { position: relative; }
-.lightbox-close {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 2;
+.carousels .carousel { display: none; margin-bottom: 0; scroll-margin-top: 90px; }
+.carousels .carousel.is-open { display: block; }
+.carousels .carousel__viewport { aspect-ratio: 16 / 10; max-height: calc(100vh - 220px); }
+.carousel__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 3;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -449,11 +443,7 @@ section + section { border-top: 1px solid var(--border-soft); }
   line-height: 1;
   cursor: pointer;
 }
-.lightbox-close:hover { background: var(--accent); border-color: var(--accent); color: #000; }
-.lightbox .carousels { padding-bottom: 0; }
-.lightbox .carousel { display: none; margin-bottom: 0; }
-.lightbox .carousel.is-open { display: block; }
-.lightbox .carousel__viewport { aspect-ratio: 16 / 10; max-height: calc(100vh - 220px); }
+.carousel__close:hover { background: var(--accent); border-color: var(--accent); color: #000; }
 
 .carousel { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .carousel:last-child { margin-bottom: 0; }
