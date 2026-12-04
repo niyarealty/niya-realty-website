@@ -195,6 +195,16 @@ p:last-child { margin-bottom: 0; }
 }
 .nav-links a:hover { color: #fff; }
 .nav-links a.active { color: #fff; border-bottom-color: var(--accent); }
+/* Highlighted nav CTA (Tenant Portal) — solid emerald button in the top menu. */
+.nav-links a.nav-cta {
+  background: var(--accent);
+  color: #000;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius);
+  border-bottom: none;
+  transition: background 0.2s ease;
+}
+.nav-links a.nav-cta:hover { background: #34d399; color: #000; }
 
 .nav-toggle {
   display: none;
@@ -234,7 +244,7 @@ p:last-child { margin-bottom: 0; }
 }
 
 .hero-title { padding: clamp(1.75rem, 4vw, 2.75rem) 0 clamp(1.25rem, 2.5vw, 2rem); }
-.hero-title .lede { margin-top: 0; }
+.hero-title .lede { margin-top: 0; max-width: none; }
 
 /* ---------- Credibility strip ---------- */
 
@@ -281,7 +291,7 @@ section + section { border-top: 1px solid var(--border-soft); }
 .section-head .lede { color: var(--muted); }
 
 .about-text {
-  max-width: 880px;
+  max-width: none;
   font-size: clamp(1.125rem, 2vw, 1.35rem);
   line-height: 1.65;
   color: #e6e6e6;
@@ -536,6 +546,7 @@ section + section { border-top: 1px solid var(--border-soft); }
     border-bottom: 1px solid var(--border-soft);
   }
   .nav-links a.active { border-bottom-color: var(--accent); }
+  .nav-links a.nav-cta { text-align: center; margin: 0.75rem 0 0.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
