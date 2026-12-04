@@ -862,9 +862,11 @@
         set.classList.remove('is-open');
       });
       // Return to where the user was when they opened the set, not the top of the grid.
+      // Instant, asserted twice: the collapse can otherwise fight a smooth scroll.
       var y = savedScrollY;
+      window.scrollTo(0, y);
       requestAnimationFrame(function () {
-        window.scrollTo({ top: y, behavior: 'smooth' });
+        window.scrollTo(0, y);
       });
     }
 
