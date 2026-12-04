@@ -287,6 +287,9 @@ section + section { border-top: 1px solid var(--border-soft); }
 /* Anchor target for the About menu item — clear the sticky nav when scrolling to it. */
 #about { scroll-margin-top: 90px; }
 
+/* About heading spans the full width like the About text below it. */
+#about .section-head { max-width: none; }
+
 .section-head { max-width: 880px; margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem); }
 .section-head .lede { color: var(--muted); }
 
