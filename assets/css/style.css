@@ -63,7 +63,7 @@
   --border-soft: rgba(255, 255, 255, 0.09);
   --maxw: 1240px;
   --pad: clamp(1.25rem, 4vw, 3rem);
-  --section: clamp(2rem, 4.5vw, 3.25rem);
+  --section: clamp(1rem, 2.5vw, 1.75rem);
   --radius: 4px;
 }
 
@@ -118,7 +118,7 @@ h1, h2, h3 {
 }
 
 /* Page headers (Portfolio / Contact) — same top rhythm as the home hero title. */
-.page-head { padding: clamp(1.75rem, 4vw, 2.75rem) 0 clamp(1.25rem, 2.5vw, 2rem); }
+.page-head { padding: clamp(0.75rem, 2vw, 1.25rem) 0 clamp(0.75rem, 1.5vw, 1.25rem); }
 
 .eyebrow {
   font-family: "Montserrat", sans-serif;
@@ -133,7 +133,7 @@ h1, h2, h3 {
 .section-title {
   font-size: clamp(2rem, 4.5vw, 3.25rem);
   letter-spacing: -0.035em;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
 }
 
 .lede {
@@ -246,7 +246,7 @@ p:last-child { margin-bottom: 0; }
   object-position: center;
 }
 
-.hero-title { padding: clamp(1.75rem, 4vw, 2.75rem) 0 clamp(1.25rem, 2.5vw, 2rem); }
+.hero-title { padding: clamp(1rem, 2vw, 1.5rem) 0 clamp(0.75rem, 1.5vw, 1.25rem); }
 .hero-title .lede { margin-top: 0; max-width: none; }
 
 /* ---------- Credibility strip ---------- */
@@ -254,8 +254,8 @@ p:last-child { margin-bottom: 0; }
 .strip {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  padding: 1.4rem 0;
-  margin-top: clamp(1.5rem, 3vw, 2rem);
+  padding: 1rem 0;
+  margin-top: clamp(0.75rem, 1.5vw, 1.25rem);
 }
 .strip-list {
   display: flex;
@@ -293,7 +293,7 @@ section + section { border-top: 1px solid var(--border-soft); }
 /* About heading spans the full width like the About text below it. */
 #about .section-head { max-width: none; }
 
-.section-head { max-width: 880px; margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem); }
+.section-head { max-width: 880px; margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem); }
 .section-head .lede { color: var(--muted); }
 
 .about-text {
@@ -302,7 +302,7 @@ section + section { border-top: 1px solid var(--border-soft); }
   line-height: 1.65;
   color: #e6e6e6;
 }
-.about-text p { margin-bottom: 1.25rem; }
+.about-text p { margin-bottom: 0.75rem; }
 
 /* ---------- What We Do cards ---------- */
 
@@ -392,7 +392,7 @@ section + section { border-top: 1px solid var(--border-soft); }
 
 .carousels { padding-bottom: var(--section); }
 
-.carousel { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.carousel { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .carousel:last-child { margin-bottom: 0; }
 
 .carousel__viewport {
@@ -506,7 +506,7 @@ section + section { border-top: 1px solid var(--border-soft); }
 
 .site-footer {
   border-top: 1px solid var(--border);
-  padding: 2.5rem 0 3rem;
+  padding: 1.5rem 0 2rem;
   color: var(--muted);
   font-size: 0.925rem;
 }
