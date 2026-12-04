@@ -330,29 +330,6 @@ section + section { border-top: 1px solid var(--border-soft); }
 }
 .commit-list p { color: var(--muted); margin: 0; }
 
-/* ---------- Selected work teaser ---------- */
-
-.work-teaser {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1rem, 2vw, 1.5rem);
-  margin-bottom: 2rem;
-}
-.work-teaser a {
-  display: block;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--bg-soft);
-}
-.work-teaser img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-.work-teaser a:hover img,
-.work-teaser a:focus-visible img { transform: scale(1.04); }
-
 .text-link {
   font-family: "Montserrat", sans-serif;
   font-weight: 600;
@@ -523,8 +500,6 @@ section + section { border-top: 1px solid var(--border-soft); }
   .cards { grid-template-columns: 1fr; }
   .commit-list { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
-  .work-teaser { grid-template-columns: 1fr; }
-  .work-teaser img { aspect-ratio: 16 / 10; }
 }
 
 @media (max-width: 720px) {
