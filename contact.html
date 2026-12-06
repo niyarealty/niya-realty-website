@@ -53,28 +53,22 @@
     <div>
       <div class="form-card">
         <iframe name="form-target" id="form-target" class="form-target" title="Form submission" aria-hidden="true" tabindex="-1"></iframe>
-        <form class="contact-form" id="contact-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdiydJcgDQehPwI24HvuWn09wM5P0P156nUs1m2JoMGe4pfQA/formResponse" method="post">
-          <input type="hidden" name="fvv" value="1">
-          <input type="hidden" name="draftResponse" value="[]">
-          <input type="hidden" name="pageHistory" value="0">
-          <input type="hidden" name="fbzx" value="517853998217824175">
-          <input type="hidden" name="partialResponse" value="[null,null,&quot;517853998217824175&quot;]">
-          <input type="hidden" name="submissionTimestamp" value="-1">
+        <form class="contact-form" id="contact-form" action="https://script.google.com/macros/s/AKfycbzlxkhoPlPz1mhz4ZKAsNR5EQ7zRIicFrm3ItqwN0Bzf63Q8eKWQg5aGA-05bmedRMG/exec" method="post">
           <div class="field">
             <label for="f-name">First and Last Name <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-name" name="entry.207679328" type="text" required autocomplete="name" placeholder="Andy Smith">
+            <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Andy Smith">
           </div>
           <div class="field">
             <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-email" name="entry.82872329" type="email" required autocomplete="email" placeholder="you@example.com">
+            <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
           </div>
           <div class="field">
             <label for="f-phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-phone" name="entry.1754185235" type="tel" required autocomplete="tel" placeholder="(312) 555-0100">
+            <input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="(312) 555-0100">
           </div>
           <div class="field">
             <label for="f-message">Message <span class="req" aria-hidden="true">*</span></label>
-            <textarea id="f-message" name="entry.558273794" required rows="5" placeholder="Tell us what you are looking for — residential or commercial, the general area, and when you need it."></textarea>
+            <textarea id="f-message" name="message" required rows="5" placeholder="Tell us what you are looking for — residential or commercial, the general area, and when you need it."></textarea>
           </div>
           <div class="hp" aria-hidden="true">
             <label for="f-company">Company</label>
@@ -115,9 +109,11 @@
     });
   })();
 
-  /* Native contact form -> plain POST to the same Google Form, into a hidden
-     iframe, exactly as the Google Form submits itself (same hidden fields).
-     fetch() posts did not record — the form showed success but nothing landed. */
+  /* Native contact form -> plain POST to the Apps Script web app (deployed
+     under kranti@niyarealty.com), into a hidden iframe. The script logs the
+     inquiry to a Sheet and emails both inboxes. Google Forms' formResponse
+     endpoint silently dropped both fetch() and iframe POSTs — only Google's
+     own form UI recorded — so the form no longer posts to Google Forms. */
   (function () {
     var form = document.getElementById('contact-form');
     var frame = document.getElementById('form-target');
