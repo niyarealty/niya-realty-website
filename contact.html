@@ -74,6 +74,8 @@
             <label for="f-company">Company</label>
             <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
           </div>
+          <input type="hidden" id="f-captcha" name="g-recaptcha-response" value="">
+          <input type="hidden" id="f-ts" name="ts" value="">
           <button class="btn-submit" type="submit">Send Message</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -99,6 +101,10 @@
   </div>
 </footer>
 
+<!-- reCAPTCHA v3 (invisible): token is fetched on submit and verified by the
+     Apps Script receiver. The badge shows on this page only. -->
+<script src="https://www.google.com/recaptcha/api.js?render=6LcIBEEuAAAAAOdXgwdR10nIxvriUlFMDIS52x5F" async defer></script>
+
 <script>
   (function () {
     var btn = document.querySelector('.nav-toggle');
@@ -113,7 +119,10 @@
      under kranti@niyarealty.com), into a hidden iframe. The script logs the
      inquiry to a Sheet and emails both inboxes. Google Forms' formResponse
      endpoint silently dropped both fetch() and iframe POSTs — only Google's
-     own form UI recorded — so the form no longer posts to Google Forms. */
+     own form UI recorded — so the form no longer posts to Google Forms.
+     Spam filters (Dec 6): reCAPTCHA v3 token fetched on submit (verified
+     server-side, score >= 0.5), a page-load timestamp for the server's
+     too-fast check, and the honeypot below. */
   (function () {
     var form = document.getElementById('contact-form');
     var frame = document.getElementById('form-target');
@@ -121,19 +130,56 @@
     var success = document.getElementById('form-success');
     var btn = form.querySelector('.btn-submit');
     var submitted = false;
+    var SITE_KEY = '6LcIBEEuAAAAAOdXgwdR10nIxvriUlFMDIS52x5F';
+    /* Timestamp for the server's too-fast check (set at page load). */
+    document.getElementById('f-ts').value = Date.now();
     form.addEventListener('submit', function (e) {
+      e.preventDefault();
       /* Honeypot: bots fill this hidden field; humans never see it. */
       if (document.getElementById('f-company').value) {
-        e.preventDefault();
         showSuccess();
         return;
       }
-      /* Send into the hidden iframe so the page stays put; without JS the
-         form posts normally and the browser shows Google's confirmation. */
-      form.target = 'form-target';
-      submitted = true;
       btn.disabled = true;
       btn.textContent = 'Sending…';
+      /* reCAPTCHA v3 (invisible): get a token, then post into the iframe.
+         If the check can't load, say so instead of sending blind. */
+      var done = false;
+      var waited = 0;
+      function send(token) {
+        if (done) return;
+        done = true;
+        document.getElementById('f-captcha').value = token || '';
+        /* Send into the hidden iframe so the page stays put; without JS the
+           form posts normally and the browser shows Google's confirmation. */
+        form.target = 'form-target';
+        submitted = true;
+        form.submit();
+      }
+      function fail() {
+        if (done) return;
+        done = true;
+        btn.disabled = false;
+        btn.textContent = 'Send Message';
+        status.textContent = "Security check couldn't load. If you use an ad blocker, please pause it for this site and try again.";
+      }
+      function tryCaptcha() {
+        if (done) return;
+        if (typeof grecaptcha !== 'undefined' && grecaptcha.execute) {
+          grecaptcha.ready(function () {
+            grecaptcha.execute(SITE_KEY, { action: 'submit' }).then(send, fail);
+          });
+          return;
+        }
+        waited += 500;
+        if (waited >= 5000) { fail(); return; }
+        setTimeout(tryCaptcha, 500);
+      }
+      try {
+        tryCaptcha();
+      } catch (err) {
+        fail();
+      }
     });
     frame.addEventListener('load', function () {
       if (!submitted) return;
