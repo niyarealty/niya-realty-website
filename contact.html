@@ -52,7 +52,34 @@
     </div>
     <div>
       <div class="form-card">
-        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdiydJcgDQehPwI24HvuWn09wM5P0P156nUs1m2JoMGe4pfQA/viewform?embedded=true" title="Niya Realty contact form" loading="lazy">Loading&hellip;</iframe>
+        <form class="contact-form" id="contact-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdiydJcgDQehPwI24HvuWn09wM5P0P156nUs1m2JoMGe4pfQA/formResponse" method="post">
+          <div class="field">
+            <label for="f-name">First and Last Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-name" name="entry.207679328" type="text" required autocomplete="name" placeholder="Andy Smith">
+          </div>
+          <div class="field">
+            <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-email" name="entry.82872329" type="email" required autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-phone" name="entry.1754185235" type="tel" required autocomplete="tel" placeholder="(312) 555-0100">
+          </div>
+          <div class="field">
+            <label for="f-message">Message <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="f-message" name="entry.558273794" required rows="5" placeholder="Tell us what you are looking for — residential or commercial, the general area, and when you need it."></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-company">Company</label>
+            <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn-submit" type="submit">Send Message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="form-success" id="form-success" hidden>
+          <h2>Thanks — your message is on its way.</h2>
+          <p>We read every inquiry and reply as soon as we can during regular business days.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -79,6 +106,34 @@
       var open = links.classList.toggle('open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+  })();
+
+  /* Native contact form -> posts to the same Google Form behind the scenes. */
+  (function () {
+    var form = document.getElementById('contact-form');
+    var status = document.getElementById('form-status');
+    var success = document.getElementById('form-success');
+    var btn = form.querySelector('.btn-submit');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      /* Honeypot: bots fill this hidden field; humans never see it. */
+      if (document.getElementById('f-company').value) { showSuccess(); return; }
+      var data = new URLSearchParams(new FormData(form));
+      data.delete('company');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      fetch(form.action, { method: 'POST', mode: 'no-cors', body: data })
+        .then(function () { showSuccess(); })
+        .catch(function () {
+          btn.disabled = false;
+          btn.textContent = 'Send Message';
+          status.textContent = 'Something went wrong sending your message. Please try again.';
+        });
+    });
+    function showSuccess() {
+      form.hidden = true;
+      success.hidden = false;
+    }
   })();
 </script>
 </body>
