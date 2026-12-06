@@ -569,17 +569,57 @@ section + section { border-top: 1px solid var(--border-soft); }
 .contact-title { font-size: clamp(1.75rem, 3.5vw, 2.25rem); margin-bottom: 1rem; }
 
 .form-card {
-  background: #fff;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: clamp(1.25rem, 3vw, 2rem);
 }
-.form-card iframe {
+.contact-form .field { margin-bottom: 1.1rem; }
+.contact-form label {
   display: block;
-  width: 100%;
-  height: 1080px;
-  border: 0;
+  font-family: "Montserrat", "Inter", -apple-system, sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
 }
+.contact-form label .req { color: var(--accent); }
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  background: #000;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  padding: 0.75rem 0.9rem;
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: var(--muted-2); }
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+.contact-form textarea { min-height: 140px; resize: vertical; }
+.contact-form .btn-submit {
+  display: inline-block;
+  background: var(--accent);
+  color: #000;
+  font-family: "Montserrat", "Inter", -apple-system, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.85rem 1.75rem;
+  cursor: pointer;
+}
+.contact-form .btn-submit:hover { background: var(--accent-dark); color: #fff; }
+.contact-form .btn-submit:disabled { opacity: 0.6; cursor: default; }
+.contact-form .form-status { color: var(--muted); font-size: 0.925rem; margin: 0.75rem 0 0; min-height: 1.4em; }
+.contact-form .hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.form-success h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.form-success p { color: var(--muted); }
 /* ---------- Footer ---------- */
 
 .site-footer {
