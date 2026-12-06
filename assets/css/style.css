@@ -294,6 +294,9 @@ section + section { border-top: 1px solid var(--border-soft); }
 /* About heading spans the full width like the About text below it. */
 #about .section-head { max-width: none; }
 
+/* Commitment heading spans the full width, same fix as About. */
+#commitment .section-head { max-width: none; }
+
 .section-head { max-width: 880px; margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem); }
 .section-head .lede { color: var(--muted); }
 
