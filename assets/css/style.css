@@ -29,13 +29,6 @@
   src: url("../fonts/montserrat-800.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Montserrat";
-  font-style: normal;
-  font-weight: 900;
-  font-display: swap;
-  src: url("../fonts/montserrat-900.woff2") format("woff2");
-}
-@font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 400;
@@ -182,7 +175,6 @@ p:last-child { margin-bottom: 0; }
   white-space: nowrap;
 }
 .wordmark .dot { color: var(--accent); }
-.wordmark .n { color: var(--accent); font-weight: 900; }
 
 .nav-links {
   display: flex;
