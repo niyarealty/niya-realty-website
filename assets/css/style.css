@@ -420,8 +420,8 @@ section + section { border-top: 1px solid var(--border-soft); }
   display: block;
   width: 100%;
   height: 100%;
-  /* Fill the tile edge to edge (the full photo is one tap away in the viewer). */
-  object-fit: cover;
+  /* Fit the whole photo inside the tile box (no cropping or zooming). */
+  object-fit: contain;
   object-position: center;
   transition: transform 0.3s ease;
 }
